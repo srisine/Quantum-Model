@@ -1,0 +1,3 @@
+/home/srysine/Projects/CPP/novum/build/CMakeFiles/engine.dir
+/home/srysine/Projects/CPP/novum/build/CMakeFiles/edit_cache.dir
+/home/srysine/Projects/CPP/novum/build/CMakeFiles/rebuild_cache.dir

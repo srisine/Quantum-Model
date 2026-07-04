@@ -1,0 +1,24 @@
+#version 330 core
+out vec4 FragColor;
+
+in float vIntensity; 
+
+void main()
+{
+    vec2 circCoord = gl_PointCoord - vec2(0.5);
+    float dist = dot(circCoord, circCoord);
+    if (dist > 0.25) {
+        discard;
+    }
+    
+    float radialFade = 1.0 - (dist / 0.25);
+    
+    vec3 lowEnergyColor = vec3(0.0, 1.0, 0.85);  // Neon Cyan
+    vec3 highEnergyColor = vec3(1.0, 1.0, 1.0); // Pure White
+    
+    vec3 finalColor = mix(lowEnergyColor, highEnergyColor, vIntensity);
+    
+    float finalAlpha = vIntensity * radialFade * 3.0;
+    
+    FragColor = vec4(finalColor, finalAlpha);
+}
